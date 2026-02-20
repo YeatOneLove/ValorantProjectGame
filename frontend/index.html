@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valorant Clash</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">VC</div>
+          <div class="brand-text">
+            <div class="brand-title">Valorant Clash</div>
+            <div class="brand-subtitle">Create or join a room</div>
+          </div>
+        </div>
+      </header>
+
+      <section id="lobby-screen" class="screen">
+        <div class="panel">
+          <h1 class="panel-title">Lobby</h1>
+
+          <label class="field">
+            <span class="field-label">Your name</span>
+            <input id="name-input" type="text" placeholder="Jett" autocomplete="nickname" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Room code</span>
+            <input
+              id="room-input"
+              type="text"
+              placeholder="ABCD"
+              inputmode="latin"
+              autocapitalize="characters"
+              maxlength="4"
+            />
+          </label>
+
+          <div class="actions">
+            <button id="create-btn" class="btn btn-primary" type="button">Create</button>
+            <button id="join-btn" class="btn btn-secondary" type="button">Join</button>
+          </div>
+
+          <div id="lobby-message" class="message" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen hidden">
+        <div class="grid">
+          <div class="panel">
+            <h2 class="panel-title">Scoreboard</h2>
+            <div class="scoreboard">
+              <div class="score">
+                <div class="score-name" id="p1-name">Player 1</div>
+                <div class="score-value" id="p1-score">0</div>
+              </div>
+              <div class="score-divider"></div>
+              <div class="score">
+                <div class="score-name" id="p2-name">Player 2</div>
+                <div class="score-value" id="p2-score">0</div>
+              </div>
+            </div>
+            <div class="meta">
+              <div class="pill">Room: <span id="room-code-label">----</span></div>
+              <div class="pill">Turn: <span id="turn-label">—</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">Map</h2>
+            <div class="map">
+              <button class="btn btn-primary" id="site-a-btn" type="button">A</button>
+              <button class="btn btn-primary" id="mid-btn" type="button">Mid</button>
+              <button class="btn btn-primary" id="site-b-btn" type="button">B</button>
+            </div>
+            <div class="hint">Pick a lane. We’ll wire this up next.</div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">Action log</h2>
+            <ol id="log" class="log" aria-live="polite"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen hidden">
+        <div class="panel result">
+          <div id="result-title" class="result-title">VICTORY</div>
+          <div id="result-subtitle" class="result-subtitle">GGs</div>
+          <button id="back-to-lobby" class="btn btn-secondary" type="button">Back to Lobby</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="logic.js"></script>
+  </body>
+</html>
